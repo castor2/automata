@@ -1,0 +1,18 @@
+server {
+    listen 0.0.0.0:80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # 브라우저 -> nginx -> Ollama (CORS 불필요)
+    # 외부 노출 시 Ollama 관리 API(pull/delete 등)를 막기 위해 chat만 허용
+    location = /api/chat {
+        proxy_pass ${OLLAMA_URL}/api/chat;
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header Connection "";
+        # Ollama는 허용되지 않은 Origin 헤더가 오면 403을 반환하므로 제거
+        proxy_set_header Origin "";
+        proxy_buffering off;
+        proxy_read_timeout 300s;
+    }
+}

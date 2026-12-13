@@ -1,0 +1,2 @@
+[macro]
+ecos_key = YZF0HD7MADG6CJPVUSMA
